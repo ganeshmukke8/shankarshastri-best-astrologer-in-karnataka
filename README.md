@@ -1,4 +1,4 @@
-# Pandit Raaghhu – Astrologer Website
+# Pandit shankarshastri – Astrologer Website
 
 > Best Astrologer in karnataka · Vedic Astrology · Spiritual Healing
 
