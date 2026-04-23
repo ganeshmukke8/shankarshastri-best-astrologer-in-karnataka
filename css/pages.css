@@ -1,0 +1,713 @@
+/* ═══════════════════════════════════════════════════
+   pages.css — Page Heroes, About, Service Detail,
+               Contact Page, Blog Page
+═══════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════
+   SHARED PAGE HERO BASE
+══════════════════════════════════════════════ */
+.ph {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 300px;
+}
+
+/* Gold vertical shimmer bar — left edge */
+.ph-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  z-index: 5;
+  background: linear-gradient(180deg, transparent, var(--g2), var(--g4), var(--g2), transparent);
+  overflow: hidden;
+}
+
+.ph-bar::after {
+  content: '';
+  position: absolute;
+  top: -70px;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: rgba(255, 255, 255, .9);
+  animation: SHIM 3s ease-in-out infinite;
+}
+
+/* Bottom breadcrumb strip */
+.ph-bread {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 80px;
+  background: rgba(200, 146, 10, .07);
+  border-top: 1px solid rgba(200, 146, 10, .12);
+}
+
+.ph-bread a {
+  font-size: 11px;
+  color: rgba(200, 146, 10, .75);
+  letter-spacing: .5px;
+}
+
+.ph-bread a:hover {
+  color: var(--g4);
+}
+
+.ph-bread span {
+  font-size: 11px;
+  color: rgba(255, 255, 255, .35);
+  margin: 0 8px;
+}
+
+.ph-bread span.cur {
+  color: rgba(255, 255, 255, .65);
+}
+
+/* Eyebrow label */
+.ph-ey {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: rgba(200, 146, 10, .65);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ph-ey::before,
+.ph-ey::after {
+  content: '';
+  width: 18px;
+  height: 1px;
+  background: rgba(200, 146, 10, .35);
+}
+
+/* Page title */
+.ph-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(24px, 4vw, 52px);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+/* Subtitle */
+.ph-sub {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 17px;
+  color: rgba(255, 255, 255, .45);
+  max-width: 420px;
+  line-height: 1.6;
+}
+
+/* Content area */
+.ph-content {
+  position: relative;
+  z-index: 5;
+  padding: 60px 40px 80px 80px;
+}
+
+/* ══════════════════════════════════════════════
+   ABOUT HERO — ANCIENT SCROLL + ARC RINGS
+══════════════════════════════════════════════ */
+.ph-about {
+  background: linear-gradient(155deg, var(--ink) 0%, var(--ink2) 60%, #0e1a35 100%);
+  min-height: 340px;
+}
+
+.ph-about .ph-bg {
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1527482797697-8795b05a13fe?w=1400&q=80') center 30%/cover;
+  opacity: .16;
+  filter: saturate(1.3);
+}
+
+/* Decorative pulsing arcs — right side */
+.ph-arc {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 146, 10, .22);
+  transform: translate(-50%, -50%);
+  animation: PULSE 4s ease-in-out infinite;
+}
+
+.ph-arc-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--g4), var(--g2));
+  box-shadow: 0 0 18px rgba(200, 146, 10, .6);
+}
+
+/* ══════════════════════════════════════════════
+   SERVICES-LISTING PAGE HERO
+══════════════════════════════════════════════ */
+.ph-services {
+  background: linear-gradient(140deg, var(--ink) 0%, #101d3a 50%, var(--ink2) 100%);
+  min-height: 280px;
+}
+
+.ph-services .ph-bg {
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1400&q=80') center/cover;
+  opacity: .12;
+}
+
+/* Ripple rings decoration — right */
+.ph-deco {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pd-r {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(200, 146, 10, .25);
+  transform: translate(-50%, -50%);
+  animation: RIPPLE 4s ease-out infinite;
+}
+
+.pd-r:nth-child(2) {
+  animation-delay: 1.3s;
+}
+
+.pd-r:nth-child(3) {
+  animation-delay: 2.6s;
+}
+
+/* ══════════════════════════════════════════════
+   SERVICE DETAIL HERO — DIAGONAL FIRE
+══════════════════════════════════════════════ */
+.ph-service {
+  min-height: 300px;
+}
+
+.ph-service .ph-bg-img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.ph-service .ph-bg-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.35) saturate(1.2);
+}
+
+/* Diagonal warm overlay */
+.ph-diag {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(106deg,
+      rgba(140, 45, 5, .92) 0%,
+      rgba(165, 65, 12, .75) 22%,
+      rgba(140, 55, 5, .55) 42%,
+      rgba(10, 18, 40, .65) 62%,
+      rgba(3, 8, 18, .9) 100%);
+}
+
+/* Gold bottom edge */
+.ph-service::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 5;
+  background: linear-gradient(90deg, var(--amber), var(--g2), var(--g4), var(--g2), transparent);
+}
+
+/* Ripple rings — right */
+.ph-svc-rings {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.ph-svc-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(200, 146, 10, .22);
+  transform: translate(-50%, -50%);
+  animation: RIPPLE 3.5s ease-out infinite;
+}
+
+.ph-svc-ring:nth-child(2) {
+  animation-delay: 1.2s;
+}
+
+.ph-svc-ring:nth-child(3) {
+  animation-delay: 2.4s;
+}
+
+/* ══════════════════════════════════════════════
+   CONTACT HERO — GOLDEN PORTAL RINGS
+══════════════════════════════════════════════ */
+.ph-contact {
+  background: linear-gradient(150deg, var(--ink) 0%, #090f1f 60%, #070c1a 100%);
+  min-height: 320px;
+}
+
+.ph-contact .ph-bg {
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1614732484003-ef9881555dc3?w=1400&q=80') center/cover;
+  opacity: .12;
+}
+
+/* Portal rings */
+.ph-portal {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ph-pring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(200, 146, 10, .25);
+  transform: translate(-50%, -50%);
+  animation: RIPPLE 4s ease-out infinite;
+}
+
+.ph-pring:nth-child(2) {
+  animation-delay: 1s;
+}
+
+.ph-pring:nth-child(3) {
+  animation-delay: 2s;
+}
+
+.ph-pring:nth-child(4) {
+  animation-delay: 3s;
+}
+
+.ph-pcenter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--g4), var(--g2));
+  box-shadow: 0 0 30px rgba(200, 146, 10, .6);
+}
+
+/* ══════════════════════════════════════════════
+   BLOG HERO — NEBULA EXPLOSION
+══════════════════════════════════════════════ */
+.ph-blog {
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ph-blog .ph-bg {
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=1400&q=80') center/cover;
+  opacity: .18;
+  filter: saturate(1.5);
+}
+
+.ph-blog .ph-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 60%,
+      rgba(70, 0, 140, 0.532) 0%, rgba(18, 5, 38, .72) 40%, rgba(5, 8, 18, .96) 100%);
+}
+
+/* Nebula blobs */
+.neb1 {
+  position: absolute;
+  width: 480px;
+  height: 300px;
+  right: -60px;
+  top: -70px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(140, 0, 240, .14) 0%, transparent 65%);
+  animation: PULSE 7s ease-in-out infinite;
+}
+
+.neb2 {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  left: -50px;
+  bottom: -90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 146, 10, .08) 0%, transparent 60%);
+  animation: PULSE 9s ease-in-out infinite 2s;
+}
+
+/* Gold bottom rule */
+.ph-blog::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 6;
+  background: linear-gradient(90deg, transparent, var(--g2), var(--g4), var(--g2), transparent);
+}
+
+/* Blog star particles */
+.bhs {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bh-star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  animation: TW 3s ease-in-out infinite;
+}
+
+/* ══════════════════════════════════════════════
+   ABOUT PAGE CONTENT
+══════════════════════════════════════════════ */
+.ab-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 70px 56px;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.ab-img {
+  border-radius: 16px;
+  overflow: hidden;
+  height: 440px;
+  position: relative;
+  border: 2px solid rgba(200, 146, 10, .15);
+  box-shadow: var(--shadow-lg);
+}
+
+.ab-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ab-img::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: -14px;
+  right: 14px;
+  bottom: 14px;
+  border: 1.5px solid rgba(200, 146, 10, .16);
+  border-radius: 16px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ab-txt .sh-tag {
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+.ab-txt h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 18px;
+  color: var(--ink);
+}
+
+.ab-txt p {
+  font-size: 16px;
+  line-height: 1.85;
+  color: rgba(13, 21, 38, .55);
+  margin-bottom: 14px;
+}
+
+/* ══════════════════════════════════════════════
+   SERVICE DETAIL PAGE LAYOUT
+══════════════════════════════════════════════ */
+.sp-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 56px 80px;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 36px;
+  align-items: start;
+}
+
+/* Main content */
+.sp-content {
+  min-width: 0;
+}
+
+.sp-sec {
+  margin-bottom: 40px;
+}
+
+.sp-sec h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--bg2);
+  position: relative;
+}
+
+.sp-sec h2::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 50px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--g2), var(--g4));
+}
+
+.sp-sec p {
+  font-size: 16px;
+  line-height: 1.85;
+  color: rgba(13, 21, 38, .55);
+  margin-bottom: 12px;
+}
+
+/* Feature image+text blocks */
+.fb-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.fb-block.rev .fb-img {
+  order: 2;
+}
+
+.fb-block.rev .fb-tx {
+  order: 1;
+}
+
+.fb-img {
+  height: 240px;
+  overflow: hidden;
+}
+
+.fb-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all .5s;
+}
+
+.fb-block:hover .fb-img img {
+  transform: scale(1.04);
+}
+
+.fb-tx {
+  padding: 28px;
+  background: var(--w);
+  border: 1px solid rgba(13, 21, 38, .06);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.fb-tx h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.fb-tx p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: rgba(13, 21, 38, .5);
+}
+
+/* FAQ accordion */
+.fq {
+  border: 1px solid rgba(13, 21, 38, .08);
+  border-radius: 6px;
+  margin-bottom: 7px;
+  overflow: hidden;
+}
+
+.fq-q {
+  background: var(--ink2);
+  color: var(--g4);
+  padding: 14px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background .2s;
+}
+
+.fq-q:hover {
+  background: var(--ink3);
+}
+
+.fq-arr {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--g3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  transition: transform .3s;
+  flex-shrink: 0;
+}
+
+.fq-a {
+  background: var(--w);
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 18px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: rgba(13, 21, 38, .55);
+  transition: all .35s;
+}
+
+.fq.open .fq-arr {
+  transform: rotate(180deg);
+}
+
+.fq.open .fq-a {
+  max-height: 240px;
+  padding: 16px 18px;
+}
+
+/* ── SIDEBAR ── */
+.sp-side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sb-form {
+  background: var(--ink2);
+  border-radius: 12px;
+  padding: 26px;
+  box-shadow: var(--shadow);
+}
+
+.sb-form h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  margin-bottom: 18px;
+  text-align: center;
+  color: var(--g4);
+}
+
+.sb-nav {
+  background: var(--w);
+  border: 1px solid rgba(13, 21, 38, .07);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.sb-nav a {
+  display: block;
+  padding: 11px 17px;
+  font-size: 12px;
+  color: rgba(13, 21, 38, .55);
+  border-bottom: 1px solid rgba(13, 21, 38, .05);
+  transition: all .2s;
+  cursor: pointer;
+}
+
+.sb-nav a:last-child {
+  border-bottom: none;
+}
+
+.sb-nav a:hover {
+  background: var(--bg);
+  color: var(--amber);
+  padding-left: 24px;
+}
+
+.sb-nav a.on {
+  background: rgba(13, 21, 38, .06);
+  color: var(--ink);
+  font-weight: 600;
+  border-left: 3px solid var(--g3);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1100px) {
+  .sp-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .sp-side {
+    order: -1;
+  }
+
+  .ab-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .ph-bread {
+    padding: 0 30px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ph-content {
+    padding: 50px 20px 72px 30px;
+  }
+
+  .sp-wrap,
+  .ab-wrap {
+    padding: 40px 20px;
+  }
+}

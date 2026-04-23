@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="shankar shastri – Expert Astrological Services in Karnataka. Vedic Astrology, Spiritual Healing, Black Magic Removal and more.">
+  <title>Service | shankar shastri – Astrologer in Karnataka</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+
+<body>
+
+  <!-- Service Hero -->
+  <div class="ph ph-service" style="min-height:290px">
+    <div class="ph-bg-img"><img id="svhImg"
+        src="https://images.unsplash.com/photo-1509023464722-18d996393ca8?w=1400&q=80" alt="Service"></div>
+    <div class="ph-diag"></div>
+    <div class="ph-bar"></div>
+    <div class="ph-svc-rings"
+      style="position:absolute;right:5%;top:50%;transform:translateY(-50%);z-index:3;pointer-events:none;width:180px;height:180px">
+      <div class="ph-svc-ring" style="width:180px;height:180px"></div>
+      <div class="ph-svc-ring" style="width:120px;height:120px"></div>
+      <div class="ph-svc-ring" style="width:58px;height:58px"></div>
+    </div>
+    <div class="ph-content">
+      <p class="ph-ey">shankar shastri · Expert Astrologer · Karnataka</p>
+      <h1 class="ph-title" id="svhTitle">Service Astrologer in Karnataka</h1>
+      <p class="ph-sub" id="svhSub">Ancient Vedic wisdom · Spiritual healing</p>
+    </div>
+    <div class="ph-bread">
+      <a href="index.html">Home</a><span>›</span>
+      <a href="services.html">Services</a><span>›</span>
+      <span id="svhBread" class="cur">Service</span>
+    </div>
+  </div>
+
+  <!-- Content + Sidebar -->
+  <div class="sp-wrap">
+
+    <!-- Main content -->
+    <div class="sp-content">
+      <div class="sp-sec">
+        <h2 id="spH1"></h2>
+        <p id="spP1"></p>
+        <p id="spP2"></p>
+      </div>
+
+      <!-- Feature blocks -->
+      <div class="fb-block">
+        <div class="fb-img"><img id="spI1" src="" alt="Feature 1" loading="lazy"></div>
+        <div class="fb-tx">
+          <h3 id="spFH1"></h3>
+          <p id="spFP1"></p>
+        </div>
+      </div>
+      <div class="fb-block rev">
+        <div class="fb-img"><img id="spI2" src="" alt="Feature 2" loading="lazy"></div>
+        <div class="fb-tx">
+          <h3 id="spFH2"></h3>
+          <p id="spFP2"></p>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="sp-sec">
+        <h2>Frequently Asked Questions</h2>
+        <div class="fq">
+          <div class="fq-q" onclick="tf(this)">What is this service and how can it help me?<span class="fq-arr">▾</span>
+          </div>
+          <div class="fq-a">This service involves time-tested spiritual practices and astrological remedies passed down
+            through generations. Our expert shankar uses ancient Vedic wisdom combined with modern understanding to
+            provide effective solutions.</div>
+        </div>
+        <div class="fq">
+          <div class="fq-q" onclick="tf(this)">How long does the process take?<span class="fq-arr">▾</span></div>
+          <div class="fq-a">The duration varies depending on the complexity of the situation. Most clients begin to see
+            positive changes within 7–21 days. shankar will provide a realistic timeline after an initial assessment.
+          </div>
+        </div>
+        <div class="fq">
+          <div class="fq-q" onclick="tf(this)">Is the consultation confidential?<span class="fq-arr">▾</span></div>
+          <div class="fq-a">Absolutely. We maintain strict confidentiality for all our clients. Your personal
+            information and discussions are kept completely private and secure at all times.</div>
+        </div>
+        <div class="fq">
+          <div class="fq-q" onclick="tf(this)">Can shankar help with multiple problems at once?<span
+              class="fq-arr">▾</span></div>
+          <div class="fq-a">Yes, shankar is experienced in addressing multiple challenges simultaneously. He takes a
+            holistic approach, considering all aspects of your life before recommending remedies.</div>
+        </div>
+        <div class="fq">
+          <div class="fq-q" onclick="tf(this)">How do I get started with a consultation?<span class="fq-arr">▾</span>
+          </div>
+          <div class="fq-a">Simply fill out the contact form or call us at +91 9148874539. Our team will get back to you
+            promptly to schedule your consultation with Pandit shankar.</div>
+        </div>
+      </div>
+    </div><!-- /sp-content -->
+
+    <!-- Sidebar -->
+    <aside class="sp-side">
+      <!-- Quick contact form -->
+      <div class="sb-form">
+        <h3>Send Us a Message</h3>
+        <div class="cf">
+          <input type="text" id="name" placeholder="Your Name *">
+        </div>
+        <div class="cf">
+          <input type="tel" id="phone" placeholder="Your Phone Number *">
+        </div>
+        <div class="cf">
+          <input type="email" id="email" placeholder="Your E Mail *">
+        </div>
+        <div class="cf">
+          <textarea id="message" placeholder="Message" style="height:110px"></textarea>
+        </div>
+        <button type="button" class="btn-gold" style="width:100%;margin-top:6px" onclick="sendMail()">
+          Submit Message
+        </button>
+      </div>
+
+      <!-- Services navigation list -->
+      <nav class="sb-nav" aria-label="Services list">
+        <a href="service.html?id=black-magic">Black Magic Removal Karnataka</a>
+        <a href="service.html?id=curse">Curse Removal Expert Karnataka</a>
+        <a href="service.html?id=divorce">Divorce Problems Karnataka</a>
+        <a href="service.html?id=family">Family Problem Solution Karnataka</a>
+        <a href="service.html?id=love">Famous Love Back Karnataka</a>
+        <a href="service.html?id=finance">Financial Problems Karnataka</a>
+        <a href="service.html?id=health">Health Issues Karnataka</a>
+        <a href="service.html?id=horoscope">Horoscope Reading in Karnataka</a>
+        <a href="service.html?id=negative">Negative Energy Removal Karnataka</a>
+        <a href="service.html?id=psychic">Psychic Reading Astrologer Karnataka</a>
+        <a href="service.html?id=spiritual">Spiritual Healing Astrologer Karnataka</a>
+        <a href="service.html?id=vashikaran">Vashikaran Specialist Karnataka</a>
+        <a href="service.html?id=vedic">Vedic Astrology Karnataka</a>
+        <a href="service.html?id=kundali">Kundali Matching for Marriage Karnataka</a>
+        <a href="service.html?id=voodoo">Voodoo Spell Specialist Karnataka</a>
+      </nav>
+    </aside>
+
+  </div><!-- /sp-wrap -->
+
+  <!-- Scripts -->
+  <script src="js/email.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/ticker.js"></script>
+</body>
+
+</html>

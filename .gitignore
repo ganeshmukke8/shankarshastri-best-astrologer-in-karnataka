@@ -1,0 +1,13 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+
+# Keep folder structure
+!assets/images/.gitkeep
+!assets/icons/.gitkeep
+!assets/fonts/.gitkeep
